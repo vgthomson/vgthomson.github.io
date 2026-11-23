@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V G Thomson — Engineer</title>
+<meta name="description" content="V G Thomson, Python backend and AI engineer. Django, FastAPI, RAG, React and Angular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm, engineering-grade; a reviewer reading a contract redline.
+   IDEA: the page behaves like a redlined contract, his own diff report brought to life.
+   PICTURE: a live two-version clause comparison; carmine marks removals, prussian marks additions.
+   COLOUR and TYPE: white paper, ink #10131a, carmine #c1121f, prussian #0b4f8a; Literata throughout, Plex Mono only for real code.
+   LAYOUT: hero with the diff large and the intro in a narrow column; full-width bands below, max 1240px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f6f7f9,#161a22);--ink:light-dark(#10131a,#e8eaef);--soft:light-dark(#4a5060,#a4abba);
+--line:light-dark(#dfe2e8,#2a303c);--red:light-dark(#c1121f,#ff6b74);--redbg:light-dark(#fbe7e8,#3a1519);
+--blue:light-dark(#0b4f8a,#7cb8ff);--bluebg:light-dark(#e3eef8,#12263d);--chg:light-dark(#fff4d6,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.alt{background:var(--paper);border-block:1px solid var(--line)}
+h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.015em}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
+h3{font-size:21px;line-height:1.25}
+.lede{color:var(--soft);max-width:62ch;margin:0 0 32px}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.mark{font-weight:700;font-size:19px;text-decoration:none;color:var(--ink);margin-right:auto}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav .links a:hover{color:var(--ink);background:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font:600 16px Literata,serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);transition:transform .15s}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.role{font-size:19px;color:var(--soft);margin:14px 0 20px}
+.hero p.sum{max-width:46ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.where{margin-top:26px;font-size:15px;color:var(--soft)}
+.doc{background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 var(--line),0 24px 48px -28px light-dark(rgba(16,19,26,.35),rgba(0,0,0,.8));overflow:hidden}
+.dochead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--paper)}
+.dochead strong{font-size:15px;margin-right:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{font:500 14px Literata,serif;padding:0 14px;min-height:38px;border:0;background:transparent;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.col{padding:16px 18px 20px;font-size:14.5px;line-height:1.55}
+.col+.col{border-left:1px solid var(--line)}
+.col h4{margin:0 0 10px;font:500 13px "IBM Plex Mono",monospace;color:var(--soft)}
+.ln{display:block;padding:3px 8px;margin:0 -8px 4px;border-radius:5px;transition:background .35s,color .35s}
+.on .del{background:var(--redbg);color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
+.on .add{background:var(--bluebg);color:var(--blue)}
+.on .chg{background:var(--chg)}
+.docfoot{display:flex;gap:18px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.k{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.fact b{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:600;line-height:1.1;white-space:nowrap}
+.fact span{color:var(--soft);font-size:15.5px}
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{font:500 15px Literata,serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.proj{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.proj p{margin:0;font-size:16px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13.5px;padding:3px 9px;border-radius:6px;background:var(--paper);border:1px solid var(--line)}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s;margin-top:8px}
+.st{padding:18px 18px 18px 0;border-top:3px solid var(--blue);position:relative}
+.st::before{counter-increment:s;content:counter(s);position:absolute;top:-15px;left:0;width:27px;height:27px;border-radius:50%;background:var(--blue);color:var(--bg);font:600 14px/27px Literata;text-align:center}
+.st h3{font-size:18px;margin:16px 0 6px}
+.st p{margin:0;font-size:15px;color:var(--soft)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px 40px}
+.skills h3{font-size:17px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills li{font-size:15px;padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+/* timeline */
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:28px;display:grid;gap:36px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-36px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.job .when{font-size:15px;color:var(--soft);white-space:nowrap}
+.job p{margin:6px 0 0;max-width:70ch}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;margin-top:56px}
+.edu ul{padding-left:20px;margin:8px 0 0}
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact .lede{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.contact .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.contact .btn.ghost{background:transparent;color:var(--bg)}
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.clist a,.clist div{color:inherit;text-decoration:none;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:10px;padding:14px 16px;font-size:15.5px;overflow-wrap:anywhere}
+.clist small{display:block;opacity:.7;font-size:13.5px}
+.clist a:hover{border-color:var(--bg)}
+#toast{margin-left:12px;font-size:15px;opacity:0;transition:opacity .3s}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:960px){.hero,.lab{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:minmax(0,1fr);border-left:3px solid var(--blue);margin-left:13px}.st{border-top:0;padding:4px 0 22px 30px}.st::before{left:-15px;top:2px}.st h3{margin-top:0}}
+@media(max-width:600px){nav .links{display:none}.facts{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="mark" href="#top">V G Thomson</a>
+  <div class="links"><a href="#services">What I do</a><a href="#skills">Skills</a><a href="#process">How I work</a><a href="#experience">Experience</a></div>
+  <a class="btn" href="#contact">Hire me</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>V G Thomson</h1>
+    <p class="role">Python backend &amp; AI engineer, working full stack with React and Angular</p>
+    <p class="sum">I build fast, reliable web applications from start to finish: the screens people use, the systems behind them, and AI features that make documents searchable and useful.</p>
+    <div class="cta"><a class="btn" href="#services">See what I do</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <p class="where">Palakkad, Kerala. Open to Bengaluru, Chennai, Hyderabad, Pune, Coimbatore, Kerala, remote and freelance work.</p>
+  </div>
+  <figure class="doc" style="margin:0" aria-label="Live demo of a contract comparison report">
+    <div class="dochead">
+      <strong>Contract comparison report</strong>
+      <div class="seg" role="group" aria-label="View"><button id="vOn" aria-pressed="true">Redline</button><button id="vOff" aria-pressed="false">Clean</button></div>
+    </div>
+    <div class="cols on" id="diff">
+      <div class="col"><h4>MSA_v1.docx</h4><div id="left"></div></div>
+      <div class="col"><h4>MSA_v2.pdf</h4><div id="right"></div></div>
+    </div>
+    <figcaption class="docfoot">
+      <span><i class="k" style="background:var(--red)"></i><span id="cDel"></span> removed</span>
+      <span><i class="k" style="background:var(--blue)"></i><span id="cAdd"></span> added</span>
+      <span><i class="k" style="background:var(--chg);border:1px solid var(--line)"></i><span id="cChg"></span> changed</span>
+      <span style="margin-left:auto">Report in 1–3 s</span>
+    </figcaption>
+  </figure>
+</div></header>
+
+<section class="band alt" aria-label="Results"><div class="wrap facts">
+  <div class="fact"><b>6–8 s → 1–2 s</b><span>faster page loads after tuning a slow application</span></div>
+  <div class="fact"><b>End to end</b><span>full products designed, built and launched on my own, now in daily business use</span></div>
+  <div class="fact"><b>2+ years</b><span>building software for clients in India, the UK and the US</span></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>What I can build for you</h2>
+  <p class="lede">Filter by the kind of help you need.</p>
+  <div class="filters" role="group" aria-label="Filter services" id="filters"></div>
+  <div class="grid" id="projects" aria-live="polite"></div>
+</div></section>
+
+<section class="band alt" id="skills" style="border-bottom:0"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lede">Technologies I use in real, production work.</p>
+  <div class="skills" id="skillList"></div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <h2>How I work</h2>
+  <p class="lede">A clear path from first conversation to a product you can rely on.</p>
+  <div class="pipe" id="pipe"></div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lede">Where I've worked.</p>
+  <div class="tl">
+    <div class="job"><h3>Software Engineer, Techfifo Innovations LLP</h3><div class="when">Oct 2024 – present</div>
+      <p>Building web applications for clients in healthcare, delivery and legal tech. Since May 2025, also working full stack on an enterprise contract management platform for a US client.</p></div>
+    <div class="job"><h3>Junior Engineer, Teleindia Networks Pvt Ltd</h3><div class="when">Jun 2023 – Sep 2024</div>
+      <p>Installed and maintained enterprise servers and networking, and diagnosed faults in live business systems.</p></div>
+  </div>
+  <div class="edu">
+    <div><h3>Education</h3><p style="margin:8px 0 0">Bachelor of Computer Applications, Bharathamatha College, University of Calicut, 2020 – 2023</p></div>
+    <div><h3>Certifications</h3><ul>
+      <li>Crash Course on Python, Google (Coursera), 2024</li>
+      <li>Python Data Structures, University of Michigan (Coursera), 2022</li>
+      <li>Programming for Everybody, University of Michigan (Coursera), 2021</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build something</h2>
+  <p class="lede">I'm open to full-time roles and freelance projects, from a single feature to a complete product.</p>
+  <div class="cta"><button class="btn" id="copyMail">Copy email address</button><a class="btn ghost" href="https://linkedin.com/in/vgthomson">Message on LinkedIn</a><span id="toast" role="status"></span></div>
+  <div class="clist">
+    <a href="mailto:thomsonvg@outlook.com"><small>Email</small>thomsonvg@outlook.com</a>
+    <a href="tel:+918848170998"><small>Phone</small>+91 88481 70998</a>
+    <a href="https://linkedin.com/in/vgthomson"><small>LinkedIn</small>linkedin.com/in/vgthomson</a>
+    <a href="https://github.com/vgthomson"><small>GitHub</small>github.com/vgthomson</a>
+  </div>
+</div></section>
+
+<footer>© 2026 V G Thomson. Hand-built in HTML, CSS and JavaScript.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* hero diff */
+const L=[["","1. The Supplier shall deliver services within 30 days of each order."],["chg","2. Fees are payable within 45 days of invoice."],["del","3. Either party may terminate with 60 days' notice."],["","4. This Agreement is governed by the laws of India."],["del","5. Liability is capped at the fees paid in the prior 6 months."]];
+const R=[["","1. The Supplier shall deliver services within 30 days of each order."],["chg","2. Fees are payable within 30 days of invoice."],["add","3. Either party may terminate with 90 days' written notice."],["","4. This Agreement is governed by the laws of India."],["add","5. Liability is capped at the fees paid in the prior 12 months."],["add","6. All signatures may be executed electronically."]];
+const row=([c,t])=>`<span class="ln ${c}">${t}</span>`;
+$('left').innerHTML=L.map(row).join('');$('right').innerHTML=R.map(row).join('');
+$('cDel').textContent=L.filter(x=>x[0]=='del').length;$('cAdd').textContent=R.filter(x=>x[0]=='add').length;$('cChg').textContent=L.filter(x=>x[0]=='chg').length;
+const setView=on=>{$('diff').classList.toggle('on',on);$('vOn').setAttribute('aria-pressed',on);$('vOff').setAttribute('aria-pressed',!on)};
+$('vOn').onclick=()=>setView(true);$('vOff').onclick=()=>setView(false);
+
+/* services */
+const P=[
+{t:"Business management systems",k:["Full stack"],d:"Custom software to run day-to-day operations: staff, bookings, branches, billing and reports, with the right access for each role.",s:["Django","React","PostgreSQL"]},
+{t:"Web and mobile app backends",k:["Backend"],d:"Secure, well-documented APIs that power customer apps, staff apps and admin panels.",s:["Django REST","FastAPI","JWT"]},
+{t:"Payments, maps and notifications",k:["Backend"],d:"Online payments, live location tracking, emails and push notifications wired into your product.",s:["Stripe","Google Maps","Celery"]},
+{t:"Modern web interfaces",k:["Frontend","Full stack"],d:"Clean, responsive screens that work on any device, with fast search, sorting and smooth interactions.",s:["React","Angular","HTML & CSS"]},
+{t:"AI document assistants",k:["AI"],d:"Chatbots that read your documents and answer questions about them, running on private, locally hosted models.",s:["RAG","Ollama","Vector search"]},
+{t:"Document comparison and reports",k:["Backend","AI"],d:"Tools that compare PDF or Word files, highlight what changed, and generate invoices or reports.",s:["PDF","Word","FastAPI"]},
+{t:"Speed and performance fixes",k:["Backend"],d:"Finding why an app is slow and fixing it. I've cut load times from 6–8 seconds to 1–2.",s:["Profiling","SQL tuning"]},
+{t:"Deployment and hosting",k:["Full stack"],d:"Getting your application live on a server, secure and dependable, and keeping it running.",s:["Docker","Linux","Nginx"]}];
+const F=["All","Frontend","Backend","Full stack","AI"];let cur="All";
+const drawP=()=>{const list=P.filter(p=>cur=="All"||p.k.includes(cur));
+ $('projects').innerHTML=list.map(p=>`<article class="proj"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.s.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+ $('filters').innerHTML=F.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${f==cur}">${f}</button>`).join('')};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){cur=b.dataset.f;drawP();$('filters').querySelector(`[data-f="${cur}"]`).focus()}});
+drawP();
+
+/* process */
+const S=[["Understand","We talk through your goals, users and timeline."],["Plan","I map out the screens, data and features before writing code."],["Build","I build in small steps and show you progress as it happens."],["Test","Every feature is checked so it works the first time people use it."],["Launch","I put it live and stay on hand for fixes and improvements."]];
+$('pipe').innerHTML=S.map(([h,p])=>`<div class="st"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* skills */
+const K=[["Frontend",["React","Angular","JavaScript","HTML","CSS","Responsive design"]],
+["Backend",["Python","Django","FastAPI","REST APIs","Java"]],
+["AI",["AI chatbots","Document AI","Local LLMs","Vector search"]],
+["Databases",["PostgreSQL","MySQL","SQL Server","Elasticsearch","Firebase"]],
+["Integrations",["Stripe payments","Google Maps","Email","Push notifications"]],
+["Deployment & tools",["Docker","Linux servers","Nginx","Git","Testing"]]];
+$('skillList').innerHTML=K.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* copy email */
+$('copyMail').onclick=async()=>{const t=$('toast');try{await navigator.clipboard.writeText('thomsonvg@outlook.com');t.textContent='Email address copied'}catch(e){t.textContent='thomsonvg@outlook.com'}t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2400)};
+}
+</script>
+</body>
+</html>
